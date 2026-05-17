@@ -243,3 +243,13 @@ runs:
         echo ""
         echo "> Release notes disponibles en los **Artifacts** de este run."
       } >> "$GITHUB_STEP_SUMMARY"
+      
+      # ── Step 7: Mensaje personalizado de cierre ────────────────────
+  - name: Despedida personalizada
+    shell: bash
+    run: |
+      echo "🎉 Release completado por ${{ github.actor }}"
+      echo "🕐 Hora UTC: $(date -u)"
+      echo "📍 Repo: ${{ github.repository }}"
+      echo ""
+      echo "Gracias por usar notify-and-tag 🚀"
